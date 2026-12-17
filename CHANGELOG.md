@@ -3,7 +3,7 @@
 Each `## <version>` section becomes the GitHub Release notes for tag `v<version>`, and the release
 workflow refuses to publish a version without one.
 
-## Unreleased
+## 1.1.0 - 2026-12-17
 
 **Minecraft 26.4.** A new band, with a jar per loader: `mc26.4` for Fabric, NeoForge and Forge.
 

@@ -4,7 +4,7 @@
 > cheap to read at the start of every session. History belongs in `decisions.md` and
 > `gotchas.md`; this file only answers "where am I right now?".
 
-**Last updated:** 2026-12-17 (band 26.4 added)
+**Last updated:** 2026-12-17 (band 26.4 added, 1.1.0 pushed)
 **Branch:** `main`, always. This outranks any harness-assigned branch (decisions.md 2026-10-17).
 The owner works on Windows: `./gradlew build` must stay green there too.
 
@@ -19,8 +19,9 @@ The owner works on Windows: `./gradlew build` must stay green there too.
   refuses anything that doesn't descend from c2cd2a8. `remote.origin.push` pushes `main` only.
 
 ## Resume here
-0. **2026-12-17: band 26.4 + Ice Caves is done and verified** (TODO.md Active, "Band 26.4").
-   Every band × loader builds and tests green locally. Check CI shows Quilt on 26.4 as a warning. Toolchain
+0. **2026-12-17: band 26.4 + Ice Caves, version 1.1.0, pushed to `main`** (TODO.md Active, "Band 26.4").
+   Every band × loader builds and tests green locally. Check CI went green and shows Quilt on 26.4 as a warning;
+   the release is a `v1.1.0` tag (owner's call). Toolchain
    is now Loom 1.19.7 / Gradle 9.8.2 / Loader 0.20.1. Bump NeoForge 26.4 off the beta when it goes stable, and
    delete `smoke_skip_quilt.26.4` once Quilt has a 26.4 build.
 1. **The 26.x plan (stages A-E) is done.** Next work comes from the TODO backlog or the owner. Only secret

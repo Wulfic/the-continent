@@ -90,7 +90,7 @@ Gradle 9.8.2 (Loom 1.19.7 needs ≥9.8.0); ModDevGradle 2.0.148 and ForgeGradle 
 3 loaders build; unit tests 220/220/223/223 + 10 each; server gametests 11/11 per band; 26.4 smokes pass on Fabric,
 NeoForge (beta) and Forge, Quilt skipped with exit 3; both mutations (seed, `inThisBand`) go red. All 12
 older-band smokes pass on the new toolchain. The 26.4 client block walk found 1289 icicles, 66 ice crystals and
-153 brittle ice. **Left for the owner:** commit and push, then a release when wanted.
+153 brittle ice. Version 1.1.0 (owner, 2026-12-17); committed and pushed. **Left for the owner:** tag `v1.1.0` to release.
 
 **Rollback:** nothing destructive. `git checkout -- . && git clean -nd` (read the dry run, then remove only the
 listed new `*/versions/26.4` dirs) restores the tree; `loader_version` back to 0.19.5 is one line.
