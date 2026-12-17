@@ -139,6 +139,11 @@ public final class DefaultLayout {
 			// it stays above y 0, where the Deep Dark takes over.
 			caves.add(new BiomeSeed(SULFUR_CAVES, 650, -200));
 		}
+		if (newer.contains(ICE_CAVES)) {
+			// Under the cold north-west (Grove, Taiga), as vanilla puts it under frozen land. Like Sulfur Caves it
+			// stays above y 0, where the Deep Dark takes over; the Lush Caves keep the west below z -325.
+			caves.add(new BiomeSeed(ICE_CAVES, -250, -700));
+		}
 
 		return new ContinentLayout(
 				seeds,

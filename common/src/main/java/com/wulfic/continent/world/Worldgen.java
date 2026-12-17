@@ -10,8 +10,7 @@ import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 //? if >=26.3 {
-/*import net.minecraft.world.level.biome.BiomeResolver;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+/*import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 *///?}
 
 /**
@@ -41,8 +40,8 @@ public final class Worldgen {
 	/** Biome lookups on one world, uncached, so any thread may use them. */
 	public static Biomes biomes(BiomeSource source, RandomState state) {
 		//? if >=26.3 {
-		/*BiomeResolver resolver = source.createUncachedResolver(state);
-		return resolver::getNoiseBiome;
+		/*// The resolver is a BiomeResolver on 26.3 and a NoiseBiomeResolver from 26.4; both have getNoiseBiome.
+		return source.createUncachedResolver(state)::getNoiseBiome;
 		*///?} else {
 		Climate.Sampler sampler = state.sampler();
 		return (qx, qy, qz) -> source.getNoiseBiome(qx, qy, qz, sampler);
@@ -52,7 +51,11 @@ public final class Worldgen {
 	/** A world's {@link RandomState}: the named noise settings, seeded. */
 	public static RandomState randomState(HolderLookup.Provider access, ResourceKey<NoiseGeneratorSettings> settings,
 			long seed) {
-		//? if >=26.3 {
+		//? if >=26.4 {
+		/*// 26.4 renamed 26.3's create(noises, seed, settings): the same vertical anchors, taken from the settings.
+		return RandomState.createForTesting(access.lookupOrThrow(Registries.NOISE), seed,
+				access.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(settings).value());
+		*///?} else if >=26.3 {
 		/*return RandomState.create(access.lookupOrThrow(Registries.NOISE), seed,
 				access.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(settings).value());
 		*///?} else {

@@ -13,6 +13,10 @@ import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
+//? if >=26.4 {
+/*import net.minecraft.world.level.levelgen.NoiseSettings;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+*///?}
 //? if >=26.3 {
 /*import java.util.Collections;
 import java.util.Map;
@@ -72,7 +76,11 @@ final class TestWorlds {
 	static RandomState vanilla(long seed) {
 		//? if >=26.3 {
 		/*NoiseGeneratorSettings vanilla = vanillaSettings();
+		//? if >=26.4 {
+		/^RandomState state = RandomState.createForTesting(LOOKUP.lookupOrThrow(Registries.NOISE), seed, vanilla);
+		^///?} else {
 		RandomState state = RandomState.create(LOOKUP.lookupOrThrow(Registries.NOISE), seed, vanilla);
+		//?}
 		ROUTERS.put(state, vanilla.noiseRouter());
 		return state;
 		*///?} else {
@@ -91,8 +99,15 @@ final class TestWorlds {
 		/*NoiseRouter ours = new NoiseRouter(r.temperature(), r.vegetation(), wrap.apply(decode("continentalness", "continents")),
 				wrap.apply(decode("erosion", "erosion")), r.depth(), wrap.apply(decode("ridges", "ridges")),
 				r.chunkSurfaceLevel(), r.finalDensity());
+		//? if >=26.4 {
+		/^// What RandomState.createForTesting does, with our router: 26.4 dropped the default block.
+		NoiseSettings noise = vanilla.noiseSettings();
+		RandomState state = new RandomState(LOOKUP.lookupOrThrow(Registries.NOISE), seed, vanilla.useLegacyRandomSource(),
+				ours, new VerticalAnchor.Context(noise.minY(), noise.height(), vanilla.seaLevel()));
+		^///?} else {
 		RandomState state = RandomState.create(LOOKUP.lookupOrThrow(Registries.NOISE), seed,
 				vanilla.useLegacyRandomSource(), vanilla.defaultBlock(), vanilla.seaLevel(), ours);
+		//?}
 		ROUTERS.put(state, ours);
 		return state;
 		*///?} else {

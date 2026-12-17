@@ -39,6 +39,62 @@ answer, a blank field is not. Destructive steps are marked as such and gated thr
 
 ## Active
 
+## Band 26.4, with Ice Caves  *(Tier 2 — owner asked 2026-12-17)*
+
+**Goal:** a fourth band, 26.4, builds a Fabric, NeoForge and Forge jar from `main`, each green on its unit tests,
+gametests and real-server smoke, and its map has Ice Caves (the only natural source of icicle, ice crystal and
+brittle ice). Quilt is skipped on 26.4, loudly, until Quilt ships a 26.4 build.
+**Approach:** the same recipe as 26.3 (decisions.md 2026-10-20): a Stonecutter node per branch, per-band pins in
+`gradle.properties`, `//? if >=26.4` code blocks, regenerated per-band terrain copies, a cave seed for the new biome.
+Existing toolchain pins are tried first and bumped only where a build proves they must be.
+**Not doing:** a release or tag (outward-facing, owner's call) · a version bump · 26.4.1 (still RC; the range
+`>=26.4 <26.5` already admits it, as 26.1's band admits 26.1.1) · retuning terrain for older bands · Quilt on 26.4.
+**Blast radius:** additive (new node dirs, new keys, new `//? if` blocks). Two shared edits: the global
+`loader_version` 0.19.5 → 0.20.1 (Fabric API 26.4 needs ≥0.20.0; every band's Fabric smoke re-proves it), and
+`tools/terrain_copies.py` / `TerrainResourcesTest` learning 26.4's `upscale` format. All tracked in git.
+
+### Facts  *(checked 2026-12-17 against the live metadata, not memory)*
+- Minecraft **26.4** released 2026-12-08 (piston-meta); 26.4.1 is at rc-4. Data pack major **129**, Java 25.
+- Fabric API **0.169.4+26.4** declares `fabricloader >=0.20.0`. Loader 0.20.1 is stable. The 26.4 template uses
+  Loom 1.19-SNAPSHOT / Gradle 9.8.2 (we have Loom 1.18.4 / Gradle 9.7.1: try first).
+- NeoForge **26.4.0.34-beta**, beta only. **Owner 2026-12-17: ship on the beta.** MDK pins ModDevGradle 2.0.150.
+- Forge **67.0.6** (latest only, as 66 was for 26.3). MDK accepts ForgeGradle `[7.0.17,8)`.
+- Quilt meta lists nothing past 26.4-pre-1. **Owner 2026-12-17: skip Quilt on 26.4.**
+- Biomes: 26.4 adds exactly **`ice_caves`** (jar diff, 67 → 68). Its features are the only placers of
+  `icicle`, `ice_crystal` and `brittle_ice`. Its surface rule lives in vanilla's `minecraft:overworld` material
+  rule, which our `continent.json` references, so nothing to copy for it.
+- Worldgen format: `interpolated` → `upscale` (per-axis `cell_size` + `mode`) in final_density,
+  chunk_surface_level and noodle; noise settings drop `default_block`; debug labels renamed.
+
+### Steps
+- [x] 1. `settings.gradle` + `gradle.properties`: the 26.4 node in all four branches; its Fabric/NeoForge/Forge
+      pins, ranges, labels, `forge_pack_format.26.4=129`, smoke pins; `loader_version=0.20.1`.
+- [x] 2. Quilt skip: `smoke_skip_quilt.26.4=<reason>` in `gradle.properties`; `tools/smoke_band.py` prints the
+      skip and exits 0 only when that key names the band (fail closed otherwise). CI prints a `::warning::`.
+- [x] 3. `:common:26.4:genSources`, then `"Set active project to 26.4"` and make common + fabric compile, every
+      fix in a `//? if` block.
+- [x] 4. Terrain copies: `tools/terrain_copies.py` on the 26.4 jar → `common/versions/26.4/...`; teach it and
+      `TerrainResourcesTest` the 26.4 format if they need it; our handwritten channel files carried from 26.3.
+- [x] 5. Ice Caves: `VanillaBiomes.ICE_CAVES` (`NEWER`, `inThisBand` `>=26.4`), a cave seed in `DefaultLayout`
+      under the cold north-west (Taiga/Grove), above the Deep Dark; `BiomePalette` colour; `BandLayoutsTest`
+      fourth set; client block walk requires icicle, ice crystal, brittle ice.
+- [x] 6. NeoForge + Forge 26.4 compile and build (bump MDG only if 2.0.148 fails).
+- [x] 7. Verify: unit tests on all 4 bands; 26.4 server gametests + client gametest; server smokes for every
+      loader on 26.4 and Fabric on every band (loader bump). Mutation: drop the Ice Caves seed → 26.4 goes red.
+- [x] 8. `"Reset active project"`; README table + biome notes, CHANGELOG (Unreleased), release-guard test
+      fixtures if they enumerate bands; `.agent/memory/` decision + state.
+
+**Progress 2026-12-17:** steps 1-6 done. Forced bumps, each proved by a failure: Loom 1.19.7 (1.18.4: `"3-mojang"`),
+Gradle 9.8.2 (Loom 1.19.7 needs ≥9.8.0); ModDevGradle 2.0.148 and ForgeGradle 7.0.40 work on 26.4 unchanged. The
+26.4 gametest caught a server-killing crash (command argument types, gotchas 2026-12-17). Verified: all 4 bands ×
+3 loaders build; unit tests 220/220/223/223 + 10 each; server gametests 11/11 per band; 26.4 smokes pass on Fabric,
+NeoForge (beta) and Forge, Quilt skipped with exit 3; both mutations (seed, `inThisBand`) go red. All 12
+older-band smokes pass on the new toolchain. The 26.4 client block walk found 1289 icicles, 66 ice crystals and
+153 brittle ice. **Left for the owner:** commit and push, then a release when wanted.
+
+**Rollback:** nothing destructive. `git checkout -- . && git clean -nd` (read the dry run, then remove only the
+listed new `*/versions/26.4` dirs) restores the tree; `loader_version` back to 0.19.5 is one line.
+
 ## Minecraft 26.x on Fabric, Quilt, NeoForge and Forge, then go public  *(Tier 2 — owner asked 2026-10-20)*
 
 **Goal:** one tag on `main` publishes a jar per band and loader for every Minecraft 26.x release. Each

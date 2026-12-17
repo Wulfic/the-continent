@@ -10,7 +10,6 @@ import com.wulfic.continent.layout.TerrainSample;
 import java.util.Objects;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.RandomState;
 //? if >=26.3 {
@@ -124,8 +123,8 @@ public final class LayoutDensityFunction implements DensityFunction {
 	/** The channel's value at a column of the world with this layout seed, given the detail noise there. */
 	static double value(Channel channel, long seed, int x, int z, double detailNoise) {
 		TerrainSample s = sample(x, z, seed);
-		double noise = Mth.clamp(detailNoise, -1, 1);
-		return Mth.clamp(channel.target.applyAsDouble(s) + channel.detailAmplitude(s) * s.detail() * noise, -1, 1);
+		double noise = Math.clamp(detailNoise, -1.0, 1.0);
+		return Math.clamp(channel.target.applyAsDouble(s) + channel.detailAmplitude(s) * s.detail() * noise, -1.0, 1.0);
 	}
 
 	private static TerrainSample sample(int x, int z, long seed) {

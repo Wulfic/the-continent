@@ -22,11 +22,15 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 //? if >=26.3 {
-/*import net.minecraft.world.level.biome.BiomeResolver;
-import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+/*import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
 *///?} else {
 import net.minecraft.world.level.levelgen.DensityFunction;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.world.level.biome.NoiseBiomeResolver;
+*///?} else if >=26.3 {
+/*import net.minecraft.world.level.biome.BiomeResolver;
+*///?}
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -113,7 +117,11 @@ public final class ContinentBiomeSource extends BiomeSource {
 	//? if >=26.3 {
 	/*/^* One resolver per climate sampler, so the layout seed is derived once, here. ^/
 	@Override
+	//? if >=26.4 {
+	/^public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
+	^///?} else {
 	public BiomeResolver createResolver(Climate.Sampler sampler) {
+	//?}
 		long seed = layoutSeed(sampler);
 		DensitySampler.Bound depth = sampler.depth();
 		return (qx, qy, qz) -> biome(qx, qy, qz, seed, depth::sampleValue);

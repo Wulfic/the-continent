@@ -14,8 +14,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Every band's map, checked in every band: the 26.1 map (no newer biomes), 26.2 (+ Sulfur Caves) and 26.3
- * (+ Dappled Forest). {@link ContinentLayoutTest} checks this band's map in depth; this checks the others hold too.
+ * Every band's map, checked in every band: the 26.1 map (no newer biomes), 26.2 (+ Sulfur Caves), 26.3
+ * (+ Dappled Forest) and 26.4 (+ Ice Caves). {@link ContinentLayoutTest} checks this band's map in depth; this checks the others hold too.
  */
 class BandLayoutsTest {
 	/** {@link #fingerprint} of the map before Stage C added any biome, taken on 2026-10-20. */
@@ -26,7 +26,8 @@ class BandLayoutsTest {
 
 	static Stream<Set<String>> bands() {
 		return Stream.of(Set.of(), Set.of(VanillaBiomes.SULFUR_CAVES),
-				Set.of(VanillaBiomes.SULFUR_CAVES, VanillaBiomes.DAPPLED_FOREST));
+				Set.of(VanillaBiomes.SULFUR_CAVES, VanillaBiomes.DAPPLED_FOREST),
+				Set.of(VanillaBiomes.SULFUR_CAVES, VanillaBiomes.DAPPLED_FOREST, VanillaBiomes.ICE_CAVES));
 	}
 
 	@Test
@@ -113,6 +114,12 @@ class BandLayoutsTest {
 			} else {
 				assertTrue(!forest.equals(VanillaBiomes.DAPPLED_FOREST), forest);
 			}
+			// Ice Caves under the Grove, above the Deep Dark; the Lush Caves still hold the west.
+			LayoutSample grove = layout.sample(-250, -700, seed);
+			assertEquals(newer.contains(VanillaBiomes.ICE_CAVES) ? VanillaBiomes.ICE_CAVES : VanillaBiomes.LUSH_CAVES,
+					grove.caveBiome(), "cave under (-250, -700)");
+			assertEquals(VanillaBiomes.DEEP_DARK, grove.deepCaveBiome(), "deep cave under (-250, -700)");
+			assertEquals(VanillaBiomes.LUSH_CAVES, layout.sample(-650, -250, seed).caveBiome(), "cave under (-650, -250)");
 		}
 	}
 

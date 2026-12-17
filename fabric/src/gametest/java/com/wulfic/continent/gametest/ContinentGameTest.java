@@ -14,6 +14,10 @@ import com.wulfic.continent.world.ContinentBiomeSource;
 import com.wulfic.continent.world.LayoutSeed;
 import com.wulfic.continent.world.Worldgen;
 import com.mojang.brigadier.tree.CommandNode;
+//? if >=26.4 {
+/*import com.mojang.brigadier.CommandDispatcher;
+import com.wulfic.continent.command.ContinentCommand;
+*///?}
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -292,7 +296,11 @@ public class ContinentGameTest {
 			helper.assertFalse(set.placement().isStructureChunk(vanillaState, anchor.x(), anchor.z()),
 					"seed " + seed + ": fired in a vanilla-terrain world");
 
-			//? if >=26.3 {
+			//? if >=26.4 {
+			/*StructureStart start = village.value().generate(village, Level.OVERWORLD, access, generator, biomes,
+					Worldgen.climate(random), random, helper.getLevel().getServer().getStructureTemplateManager(), seed,
+					anchor, HEIGHT, village.value().biomes()::contains);
+			*///?} else if >=26.3 {
 			/*StructureStart start = village.value().generate(village, Level.OVERWORLD, access, generator, biomes,
 					Worldgen.climate(random), random, helper.getLevel().getServer().getStructureTemplateManager(), seed,
 					anchor, 0, HEIGHT, village.value().biomes()::contains);
@@ -301,7 +309,8 @@ public class ContinentGameTest {
 					helper.getLevel().getServer().getStructureManager(), seed, anchor, 0, HEIGHT, village.value().biomes()::contains);
 
 			//?}
-			helper.assertTrue(start.isValid(), "seed " + seed + ": no valid village start at " + anchor);
+			// No structure: an empty start before 26.4, null from 26.4.
+			helper.assertTrue(start != null && !start.getPieces().isEmpty(), "seed " + seed + ": no valid village start at " + anchor);
 			BlockPos centre = start.getBoundingBox().getCenter();
 			double offset = Math.hypot(centre.getX() - target.x(), centre.getZ() - target.z());
 			helper.assertTrue(offset < 96, "seed " + seed + ": village centre " + centre + " is " + offset + " from the anchor");
@@ -318,7 +327,11 @@ public class ContinentGameTest {
 		//?}
 		for (StructurePiece piece : start.getPieces()) {
 			if (piece instanceof PoolElementStructurePiece pool && pool.getElement() instanceof SinglePoolElement single
+					//? if >=26.4 {
+					/*&& !templates.getOrEmpty(single.getTemplateLocation())
+					*///?} else {
 					&& !templates.getOrCreate(single.getTemplateLocation())
+					//?}
 							.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.BELL).isEmpty()) {
 				return true;
 			}
@@ -340,7 +353,15 @@ public class ContinentGameTest {
 		long deadline = System.nanoTime() + MAP_RENDER_BUDGET.toNanos();
 		MinecraftServer server = helper.getLevel().getServer();
 		CommandSourceStack admin = server.createCommandSourceStack().withPermission(LevelBasedPermissionSet.ADMIN);
+		//? if >=26.4 {
+		/*// 26.4's Commands keeps only converted parse trees, so the node's permission is checked on a dispatcher of its
+		// own. That the server registered it is proved by the render below.
+		CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
+		ContinentCommand.register(dispatcher);
+		CommandNode<CommandSourceStack> node = dispatcher.getRoot().getChild("continent");
+		*///?} else {
 		CommandNode<CommandSourceStack> node = server.getCommands().getDispatcher().getRoot().getChild("continent");
+		//?}
 		helper.assertTrue(node != null && node.canUse(admin), "admins can run /continent");
 		helper.assertFalse(node.canUse(admin.withPermission(LevelBasedPermissionSet.GAMEMASTER)),
 				"gamemasters (and so command blocks) can run /continent");
@@ -387,6 +408,7 @@ public class ContinentGameTest {
 
 	/** Top solid block, ignoring water: below {@link #SEA_LEVEL} means the column is sea floor. */
 	private static int surface(NoiseBasedChunkGenerator generator, RandomState random, int x, int z) {
-		return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, HEIGHT, random) - 1;
+		// getFirstFreeHeight is getBaseHeight before 26.4, and its replacement from 26.4.
+		return generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, HEIGHT, random) - 1;
 	}
 }

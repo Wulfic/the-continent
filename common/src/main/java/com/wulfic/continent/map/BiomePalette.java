@@ -20,7 +20,8 @@ public final class BiomePalette {
 			Map.entry(MUSHROOM_FIELDS, 0xB25FB2), Map.entry(BEACH, 0xFADE55), Map.entry(OCEAN, 0x000070),
 			Map.entry(DEEP_OCEAN, 0x000030), Map.entry(WARM_OCEAN, 0x0099C8), Map.entry(FROZEN_OCEAN, 0x7070D6),
 			Map.entry(LUSH_CAVES, 0x7BA331), Map.entry(DRIPSTONE_CAVES, 0x866043), Map.entry(DEEP_DARK, 0x0F2B2B),
-			Map.entry(SULFUR_CAVES, 0xD9C23A), Map.entry(DAPPLED_FOREST, 0xC8702A));
+			Map.entry(SULFUR_CAVES, 0xD9C23A), Map.entry(DAPPLED_FOREST, 0xC8702A),
+			Map.entry(ICE_CAVES, 0x8CD3E8));
 
 	private BiomePalette() {
 	}

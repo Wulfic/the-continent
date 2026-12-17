@@ -4,7 +4,7 @@
 > cheap to read at the start of every session. History belongs in `decisions.md` and
 > `gotchas.md`; this file only answers "where am I right now?".
 
-**Last updated:** 2026-10-21 (Stage E done: the repo is public)
+**Last updated:** 2026-12-17 (band 26.4 added)
 **Branch:** `main`, always. This outranks any harness-assigned branch (decisions.md 2026-10-17).
 The owner works on Windows: `./gradlew build` must stay green there too.
 
@@ -19,6 +19,10 @@ The owner works on Windows: `./gradlew build` must stay green there too.
   refuses anything that doesn't descend from c2cd2a8. `remote.origin.push` pushes `main` only.
 
 ## Resume here
+0. **2026-12-17: band 26.4 + Ice Caves is done and verified** (TODO.md Active, "Band 26.4").
+   Every band × loader builds and tests green locally. Check CI shows Quilt on 26.4 as a warning. Toolchain
+   is now Loom 1.19.7 / Gradle 9.8.2 / Loader 0.20.1. Bump NeoForge 26.4 off the beta when it goes stable, and
+   delete `smoke_skip_quilt.26.4` once Quilt has a 26.4 build.
 1. **The 26.x plan (stages A-E) is done.** Next work comes from the TODO backlog or the owner. Only secret
    scanning + push protection are on (owner's pick); there's no ruleset on `main` and no Dependabot.
 2. **Owner, not blocking:** rotate the GitHub PAT, the context7 key and the system passwords that were in `.env`.
@@ -28,7 +32,7 @@ The owner works on Windows: `./gradlew build` must stay green there too.
 
 ## How to work in this repo now
 - Sources are committed with Stonecutter's active band **26.1.2**. To edit another band's code as plain Java:
-  `./gradlew "Set active project to 26.3"`, then `./gradlew "Reset active project"` **before committing**.
+  `./gradlew "Set active project to 26.4"`, then `./gradlew "Reset active project"` **before committing**.
 - Decompiled Minecraft for a band: `./gradlew :common:<band>:genSources` (~8 min) → Loom's
   `minecraftMaven/.../minecraft-merged-deobf-<band>-sources.jar`. Read it rather than guess APIs.
 - Long runs (builds, gametests, smokes): run in the background **and** watch them with a monitor that reports

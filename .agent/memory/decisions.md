@@ -654,3 +654,30 @@ old SHAs reachable); making the old repo public (its logs and history go with it
 **Note:** SHAs cited in this file and in gotchas.md before this entry exist only in the archive and in the
 local bundle, not in the public repo.
 **Affects:** `.gitignore`, `.env.example`, `.mcp.example.json`, `.claude/mcp.vscode-reference.example.json`, `AGENTS.md`
+
+## 2026-12-17 — Band 26.4: Ice Caves under the north-west, NeoForge on its beta, Quilt skipped by a named key
+**Context:** The owner asked for 26.4 "minus Quilt" and every new required biome. The jar diff shows 26.4 adds one
+biome, `ice_caves`, whose features are the only placers of icicle, ice crystal and brittle ice. NeoForge has only
+beta builds for 26.4. Fabric API 26.4 needs Fabric Loader 0.20, and Loom 1.18.4 can't set up 26.4.
+**Choice:**
+- Ice Caves is a cave seed at (-250, -700), under the Grove and Taiga: vanilla puts it under frozen land, and our
+  cold north is there. Like Sulfur Caves it lives above y 0 and the Deep Dark keeps everything below. The Lush
+  Caves keep the west (the bisector with Lush sits at z ≈ -325, clear of `cavesFollowTheMap`'s (-650, -250)).
+- NeoForge 26.4 ships on 26.4.0.34-beta (owner, 2026-12-17), so every band keeps three jars and the release guard
+  and CI stay uniform.
+- Quilt is skipped only where `smoke_skip_quilt.<band>` names the band, with the reason. `smoke_band.py` exits 3
+  for a skip, and CI reports it as a warning; no key, an empty reason, or another band still smokes
+  (`tools/smoke_band_test.py`).
+- Toolchain: Loom 1.18.4 → 1.19.7 (the 26.4 template's line; 1.18.4 fails with `NumberFormatException: "3-mojang"`),
+  which needs Gradle ≥ 9.8.0 → wrapper 9.8.2 (the template's). Fabric Loader 0.19.5 → 0.20.1 for every band, since
+  one global pin is simpler than a per-band one and each band's Fabric smoke re-proves it. `fabric.mod.json`
+  still declares `>=0.19.5`: Fabric API enforces 0.20 on 26.4 itself.
+- API moves are `//? if >=26.4` blocks (`NoiseBiomeResolver`, `CommandPermissionLevels`, `RandomState.createForTesting`,
+  `Structure.generate` without `references`). Where one call works on every band it has no block: `Math.clamp` for
+  the removed `Mth.clamp(double…)`, `getFirstFreeHeight` (it *is* `getBaseHeight` before 26.4), and
+  `!start.getPieces().isEmpty()` for `isValid()` (26.3's `isValid` is exactly that; 26.4 returns null instead).
+**Rejected:** skipping NeoForge on 26.4 (band-aware loader sets in CI and the guard, for a jar that boots fine on
+the beta); a per-band `loader_version`; dropping Quilt from CI's loop for every band (the other bands still run on it).
+**Affects:** `gradle.properties`, `settings.gradle`, `gradle/wrapper/`, `tools/smoke_band*.py`, `build.yml`,
+`layout/{VanillaBiomes,DefaultLayout}`, `world/{Worldgen,ContinentBiomeSource,LayoutDensityFunction}`,
+`command/ContinentCommand`, the gametests, `common/versions/26.4/`

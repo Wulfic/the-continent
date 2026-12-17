@@ -11,8 +11,8 @@ The Nether and the End are vanilla.
 
 *Seed 12345 on Minecraft 26.3, exported with `/continent map` (1600-block radius, 4 blocks per pixel). North is
 up, and the red square is the guaranteed village. The orange region in the north-east is Dappled Forest, which
-only 26.3 has: on 26.1 and 26.2 the Taiga, Old Growth Pine Taiga and Meadow around it fill that spot. Sulfur
-Caves (26.2 and newer) is underground, so it isn't on this surface map.*
+26.3 and newer have: on 26.1 and 26.2 the Taiga, Old Growth Pine Taiga and Meadow around it fill that spot. Sulfur
+Caves (26.2 and newer) and Ice Caves (26.4) are underground, so they aren't on this surface map.*
 
 ## Supported versions
 
@@ -25,15 +25,17 @@ version:
 | **26.1 – 26.1.2** | `mc26.1`: 26.1 – 26.1.2 | `mc26.1.2`: 26.1.2 only | `mc26.1.2`: 26.1.2 only | The base map |
 | **26.2** | `mc26.2` | `mc26.2` | `mc26.2` | Adds Sulfur Caves |
 | **26.3** | `mc26.3` | `mc26.3` | `mc26.3` | Adds Sulfur Caves and Dappled Forest |
+| **26.4** | `mc26.4`: Fabric only for now | `mc26.4`: on NeoForge's beta | `mc26.4` | Adds Sulfur Caves, Dappled Forest and Ice Caves |
 | **1.21.11** | 0.2.0 only: `the_continent-0.2.0.jar` | No | No | The base map. Frozen on branch `mc/1.21.11`: critical fixes only |
 
 Quilt runs the Fabric jar, so there is no separate Quilt jar. CI boots each band's Fabric jar on Quilt Loader
-0.31.0-beta.4, the only Quilt line for 26.x. NeoForge and Forge have no stable build for 26.1 or 26.1.1, so their
-26.1 jars run on 26.1.2 only.
+0.31.0-beta.4, the only Quilt line for 26.x, except on 26.4: Quilt has no 26.4 build yet, so the 26.4 jar is untested
+on Quilt. NeoForge and Forge have no stable build for 26.1 or 26.1.1, so their 26.1 jars run on 26.1.2 only.
+NeoForge has only beta builds for 26.4, so its 26.4 jar is built and tested on the newest beta (26.4.0.34-beta).
 
-Minecraft 26.2 and 26.3 add biomes that are the only natural source of some blocks, so those bands' maps add them:
-**Sulfur Caves** (cinnabar, sulfur, potent sulfur, sulfur spikes) from 26.2, and **Dappled Forest** (poplar, red
-shrubs, shelf mushrooms) from 26.3. A world keeps the chunks it already generated when you move it to a newer
+Minecraft 26.2, 26.3 and 26.4 add biomes that are the only natural source of some blocks, so those bands' maps add
+them: **Sulfur Caves** (cinnabar, sulfur, potent sulfur, sulfur spikes) from 26.2, **Dappled Forest** (poplar, red
+shrubs, shelf mushrooms) from 26.3, and **Ice Caves** (icicles, ice crystals, brittle ice) from 26.4. A world keeps the chunks it already generated when you move it to a newer
 band. Only chunks generated after that get the new biomes, so they can meet the old ones at a seam.
 
 ## The map
@@ -41,14 +43,14 @@ band. Only chunks generated after that get the new biomes, so they can meet the 
 | Region | Biomes |
 |---|---|
 | Centre | **Plains** (spawn), Sunflower Plains, Forest. A river runs from the north-centre to the east coast |
-| North | Taiga, Old Growth Pine Taiga, Grove, Snowy Slopes, and Jagged Peaks (up to y ~300). The mountains drop straight into a Frozen Ocean band. On 26.3, Dappled Forest sits in the north-east foothills |
+| North | Taiga, Old Growth Pine Taiga, Grove, Snowy Slopes, and Jagged Peaks (up to y ~300). The mountains drop straight into a Frozen Ocean band. From 26.3, Dappled Forest sits in the north-east foothills |
 | East | Birch Forest, Meadow, Cherry Grove |
 | South | Savanna, Desert, Badlands |
 | West | Dark Forest, Pale Garden, Swamp, Mangrove Swamp |
 | Southwest | Jungle, Bamboo Jungle |
 | Island | Mushroom Fields, about 1250 blocks west, across a 100-block channel |
 | Coasts | Bays and headlands all round: a Jagged Peaks headland in the north, the Badlands peninsula in the south-east, a Bamboo Jungle headland in the south-west, and bays between them. Beach on the south, east and west coasts. Warm Ocean off the south and east, then Ocean, then Deep Ocean forever |
-| Underground | Deep Dark under the north (z < −350, at y 0 and below), Dripstone Caves under the east and south, Lush Caves under the west and centre. On 26.2 and newer, Sulfur Caves under the north-east hills |
+| Underground | Deep Dark under the north (z < −350, at y 0 and below), Dripstone Caves under the east and south, Lush Caves under the west and centre. On 26.2 and newer, Sulfur Caves under the north-east hills. On 26.4, Ice Caves under the north-west (Grove, Taiga), above y 0 |
 
 Terrain follows the map. Mountains stand in the north, with summits up to y ~300, lowlands sit in the middle, and each region has
 its own height and roughness. The coasts slope down to a shelf, and deep water lies where the Deep Ocean

@@ -75,7 +75,8 @@ public class ContinentClientGameTest implements FabricClientGameTest {
 					"minecraft:sulfur_spike"),
 			VanillaBiomes.DAPPLED_FOREST, List.of("minecraft:poplar_log", "minecraft:red_poplar_leaves",
 					"minecraft:orange_poplar_leaves", "minecraft:yellow_poplar_leaves", "minecraft:red_shrub",
-					"minecraft:shelf_mushroom"));
+					"minecraft:shelf_mushroom"),
+			VanillaBiomes.ICE_CAVES, List.of("minecraft:icicle", "minecraft:ice_crystal", "minecraft:brittle_ice"));
 	/** The block walk generates this many chunks on each side of a newer biome's seed: 5 × 5 chunks. */
 	private static final int BLOCK_WALK_RADIUS = 2;
 
@@ -103,7 +104,11 @@ public class ContinentClientGameTest implements FabricClientGameTest {
 			endPortalWorks(context, world);
 			newerBiomesGrowTheirBlocks(world);
 			// Closing the world halts a sprinting server, which deadlocks against the gametest's tick phaser on 26.1.
+			//? if >=26.4 {
+			/*world.getServer().runOnServer(server -> server.tickRateManager().stopSprinting(server.createCommandSourceStack()));
+			*///?} else {
 			world.getServer().runOnServer(server -> server.tickRateManager().stopSprinting());
+			//?}
 		}
 	}
 
@@ -174,7 +179,7 @@ public class ContinentClientGameTest implements FabricClientGameTest {
 			ChunkPos startChunk = ChunkPos.containing(found.getFirst());
 			StructureStart start = overworld.getChunk(startChunk.x(), startChunk.z(), ChunkStatus.STRUCTURE_STARTS)
 					.getStartForStructure(stronghold.value());
-			check(start != null && start.isValid(), "the stronghold at " + found.getFirst() + " has no valid start");
+			check(start != null && !start.getPieces().isEmpty(), "the stronghold at " + found.getFirst() + " has no valid start");
 			BoundingBox room = null;
 			for (StructurePiece piece : start.getPieces()) {
 				if (piece instanceof StrongholdPieces.PortalRoom) {

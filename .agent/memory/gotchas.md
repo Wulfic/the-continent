@@ -471,3 +471,21 @@ file or object names.
 **Dead ends:** copying the secret files into the scratchpad for a positive control was blocked by the sandbox, and
 rightly so. Scanning the old history in place (read-only Docker mount) is the control that copies nothing.
 **Affects:** Stage E sweep
+
+## 2026-12-17 — Porting to 26.4: Loom, Gradle, and a command that crashes every server
+**Loom:** 1.18.4 can't configure a 26.4 node: `Failed to setup Minecraft, java.lang.NumberFormatException: For input
+string: "3-mojang"`. Loom 1.19.x can, but 1.19.7 refuses Gradle 9.7.1 ("requires at least Gradle 9.8.0"). Read the
+26.x template's `gradle.properties` *and* wrapper before bumping either.
+**The crash:** 26.4 compiled and the unit tests passed, but the gametest server died loading resources:
+`UnsupportedOperationException: Invalid argument type: integer(16, 8192)` from `SerializableArgument.castOrThrow`,
+via Fabric command API v2's `validateArgumentType`. From 26.4 a server command's arguments must be Minecraft's
+`SerializableArgument`s: `net.minecraft.commands.arguments.IntegerArgument.integer/getInteger`, not Brigadier's
+`IntegerArgumentType`. Only a booted server shows it; the unit tests never register the command.
+**Other 26.4 moves:** `Commands.getDispatcher()` is gone (only converted `ParseBox`/`SuggestionBox` trees);
+`Commands.LEVEL_ADMINS` → `CommandPermissionLevels.LEVEL_ADMINS`; `BiomeSource.createResolver` returns
+`NoiseBiomeResolver` (`BiomeResolver` now means block coordinates); `Mth.clamp(double…)` removed;
+`RandomState.create(noises, seed, settings)` → `createForTesting`; `NoiseGeneratorSettings.defaultBlock()` and the
+`default_block` JSON key are gone; `Structure.generate` drops `references` and returns null for no structure;
+`StructureStart.isValid()` and `ChunkGenerator.getBaseHeight` are gone; `stopSprinting` takes a source;
+density function `interpolated` → `upscale` with per-axis `cell_size`/`mode`.
+**Affects:** any future band; `command/ContinentCommand.java`

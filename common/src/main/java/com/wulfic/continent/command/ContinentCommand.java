@@ -1,7 +1,14 @@
 package com.wulfic.continent.command;
 
+// 26.4 refuses Brigadier's own argument types in a server command (Fabric's command API checks each is a
+// SerializableArgument), so from 26.4 the integers are Minecraft's wrapper, with the same two methods.
+//? if >=26.4 {
+/*import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
+*///?} else {
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+//?}
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.wulfic.continent.Continent;
@@ -18,6 +25,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+//? if >=26.4 {
+/*import net.minecraft.commands.CommandPermissionLevels;
+*///?}
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -52,7 +62,11 @@ public final class ContinentCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("continent")
+				//? if >=26.4 {
+				/*.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+				*///?} else {
 				.requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+				//?}
 				.then(Commands.literal("map")
 						.executes(c -> map(c.getSource(), DEFAULT_RADIUS, DEFAULT_BLOCKS_PER_PIXEL))
 						.then(Commands.argument("radius", integer(MapRenderer.MIN_RADIUS, MapRenderer.MAX_RADIUS))

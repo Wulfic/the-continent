@@ -3,6 +3,17 @@
 Each `## <version>` section becomes the GitHub Release notes for tag `v<version>`, and the release
 workflow refuses to publish a version without one.
 
+## Unreleased
+
+**Minecraft 26.4.** A new band, with a jar per loader: `mc26.4` for Fabric, NeoForge and Forge.
+
+- **Ice Caves on 26.4**, under the north-west (Grove, Taiga) and above the Deep Dark, for icicles, ice crystals
+  and brittle ice. The 26.1 to 26.3 maps are unchanged.
+- NeoForge has only beta builds for 26.4, so its 26.4 jar is built and tested on 26.4.0.34-beta.
+- Quilt has no 26.4 build yet, so the 26.4 jar isn't tested on Quilt. Every other band still is.
+- The build moves to Fabric Loader 0.20.1, Loom 1.19.7 and Gradle 9.8.2, which 26.4 needs. The jars still declare
+  Fabric Loader 0.19.5 or newer; on 26.4, Fabric API itself needs 0.20.0.
+
 ## 1.0.0 - 2026-10-21
 
 **Minecraft 26.x, on Fabric, Quilt, NeoForge and Forge.** This release is for Minecraft 26.1 through 26.3. It

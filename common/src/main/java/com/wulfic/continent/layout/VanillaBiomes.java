@@ -39,9 +39,11 @@ public final class VanillaBiomes {
 	public static final String SULFUR_CAVES = "minecraft:sulfur_caves";
 	/** New in 26.3: the only natural source of poplar, its three leaf colours, red shrubs and shelf mushrooms. */
 	public static final String DAPPLED_FOREST = "minecraft:dappled_forest";
+	/** New in 26.4: the only natural source of icicles, ice crystals and brittle ice. */
+	public static final String ICE_CAVES = "minecraft:ice_caves";
 
 	/** Every biome newer than the oldest band (26.1). The map has each one only in the bands whose game has it. */
-	public static final Set<String> NEWER = Set.of(SULFUR_CAVES, DAPPLED_FOREST);
+	public static final Set<String> NEWER = Set.of(SULFUR_CAVES, DAPPLED_FOREST, ICE_CAVES);
 
 	private VanillaBiomes() {
 	}
@@ -54,6 +56,9 @@ public final class VanillaBiomes {
 		*///?}
 		//? if >=26.3 {
 		/*ids.add(DAPPLED_FOREST);
+		*///?}
+		//? if >=26.4 {
+		/*ids.add(ICE_CAVES);
 		*///?}
 		return Set.copyOf(ids);
 	}

@@ -20,6 +20,7 @@ import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
@@ -131,13 +132,18 @@ final class StructureCensus {
 	}
 
 	private boolean generate(Holder<Structure> structure, ChunkPos chunk) {
-		//? if >=26.3 {
-		/*return structure.value().generate(structure, Level.OVERWORLD, access, generator, biomes, Worldgen.climate(random), random,
-				templates, seed, chunk, 0, HEIGHT, structure.value().biomes()::contains).isValid();
+		// No structure here: an empty start before 26.4, null from 26.4.
+		//? if >=26.4 {
+		/*StructureStart start = structure.value().generate(structure, Level.OVERWORLD, access, generator, biomes,
+				Worldgen.climate(random), random, templates, seed, chunk, HEIGHT, structure.value().biomes()::contains);
+		*///?} else if >=26.3 {
+		/*StructureStart start = structure.value().generate(structure, Level.OVERWORLD, access, generator, biomes,
+				Worldgen.climate(random), random, templates, seed, chunk, 0, HEIGHT, structure.value().biomes()::contains);
 		*///?} else {
-		return structure.value().generate(structure, Level.OVERWORLD, access, generator, biomes, random, templates, seed, chunk, 0,
-				HEIGHT, structure.value().biomes()::contains).isValid();
+		StructureStart start = structure.value().generate(structure, Level.OVERWORLD, access, generator, biomes, random,
+				templates, seed, chunk, 0, HEIGHT, structure.value().biomes()::contains);
 		//?}
+		return start != null && !start.getPieces().isEmpty();
 	}
 
 	static double distance(ChunkPos chunk) {
