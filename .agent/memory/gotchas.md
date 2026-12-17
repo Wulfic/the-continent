@@ -489,3 +489,12 @@ via Fabric command API v2's `validateArgumentType`. From 26.4 a server command's
 `StructureStart.isValid()` and `ChunkGenerator.getBaseHeight` are gone; `stopSprinting` takes a source;
 density function `interpolated` → `upscale` with per-axis `cell_size`/`mode`.
 **Affects:** any future band; `command/ContinentCommand.java`
+
+## 2026-12-17 — CI: "Plugin dev.kikugie.stonecutter 0.9.8 was not found" is a Plugin Portal flake
+**Symptom:** The first CI run of 547f3f0 failed the 26.1.2 and 26.2 legs 10 s in, at `settings.gradle` line 14:
+`could not resolve plugin artifact 'dev.kikugie.stonecutter:dev.kikugie.stonecutter.gradle.plugin:0.9.8'`. The 26.3
+and 26.4 legs, same commit and same second, resolved it and passed.
+**Cause:** transient resolution failure from the Gradle Plugin Portal on a cold runner cache (the POM answered 200
+right after). Nothing in the commit.
+**Fix:** `gh run rerun <id> --failed`; both legs went green. If it repeats, check the portal before the code.
+**Affects:** `.github/workflows/build.yml` (cold-cache legs)
