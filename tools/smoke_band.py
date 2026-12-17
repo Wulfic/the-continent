@@ -6,7 +6,8 @@ Usage: python tools/smoke_band.py --band 26.2 --loader {fabric,quilt,neoforge,fo
   fabric, quilt: the band's Fabric jar on smoke_floor.<band> with smoke_fabric_api.<band> (downloaded, and
                  checked against the SHA-1 Maven publishes); quilt uses quilt_loader_version.
   neoforge, forge: the band's jar on the band itself with neoforge_version / forge_version.<band>.
-Run from the repo root after `./gradlew build` (or the band's jar task). Exits with server_smoke.py's code.
+Run from the repo root after `./gradlew build` (or the band's jar task). Exits with server_smoke.py's code, or
+with SKIPPED (3) when gradle.properties has smoke_skip_<loader>.<band>: a loader with no build for the band yet.
 """
 import argparse
 import glob
@@ -16,6 +17,8 @@ import subprocess
 import sys
 import urllib.request
 
+# Neither a pass (0) nor server_smoke.py's failure (1): CI reports it as a warning.
+SKIPPED = 3
 FABRIC_API = "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/%s/fabric-api-%s.jar"
 
 
@@ -70,6 +73,12 @@ def main():
     a = p.parse_args()
     props = properties()
     band = a.band
+    # A loader with no build for this band yet (Quilt on 26.4) is skipped only when gradle.properties says so for
+    # exactly this band and loader, with the reason. No key means smoke it, so a typo can't skip anything.
+    skip = props.get("smoke_skip_%s.%s" % (a.loader, band), "").strip()
+    if skip:
+        print("SKIPPED: %s on band %s: %s" % (a.loader, band, skip))
+        sys.exit(SKIPPED)
     work = os.path.abspath(a.work)
     work_parent = os.path.dirname(work)
     os.makedirs(work_parent, exist_ok=True)

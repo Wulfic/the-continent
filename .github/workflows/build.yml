@@ -44,6 +44,7 @@ jobs:
         run: |
           shellcheck .github/scripts/*.sh
           bash .github/scripts/release-guard-test.sh
+          python3 -I tools/smoke_band_test.py
 
       - name: List the bands
         id: list
@@ -115,7 +116,7 @@ jobs:
 
       # Each shipped jar on its loader's real dedicated server, on a Continent world: Fabric and Quilt on the
       # band's floor version, NeoForge and Forge on the band. tools/server_smoke.py lists the checks. Every loader
-      # runs even after one fails.
+      # runs even after one fails. A loader with no build for the band yet (Quilt on 26.4) is a warning, not a pass.
       - name: Server smoke on every loader
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 40
@@ -123,7 +124,12 @@ jobs:
           status=0
           for loader in fabric quilt neoforge forge; do
             echo "::group::$loader"
-            if ! python3 tools/smoke_band.py --band "$BAND" --loader "$loader" --work "$RUNNER_TEMP/smoke-$loader"; then
+            # Exit 3: gradle.properties skips this loader on this band (smoke_skip_<loader>.<band>), with the reason.
+            code=0
+            python3 tools/smoke_band.py --band "$BAND" --loader "$loader" --work "$RUNNER_TEMP/smoke-$loader" || code=$?
+            if [ "$code" -eq 3 ]; then
+              echo "::warning::server smoke skipped: $loader on band $BAND (smoke_skip_$loader.$BAND in gradle.properties)"
+            elif [ "$code" -ne 0 ]; then
               echo "::error::server smoke failed: $loader on band $BAND"
               status=1
             fi
